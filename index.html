@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProspectBot - Accueil</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Canvas pour les étoiles */
+    #stars-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    .content {
+      text-align: center;
+      animation: fadeInUp 1s ease-out;
+    }
+
+    .title {
+      font-size: 5rem;
+      font-weight: 700;
+      background: linear-gradient(90deg, #00d4ff, #ff00ff, #00d4ff);
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 3s ease infinite;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      font-size: 1.5rem;
+      color: #aaa;
+      margin-bottom: 40px;
+      animation: fadeIn 1.5s ease-out;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 15px 40px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #00d4ff, #0099ff);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(0, 212, 255, 0.8);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #00d4ff;
+      border: 2px solid #00d4ff;
+    }
+
+    .btn-secondary:hover {
+      background: #00d4ff;
+      color: #000;
+      transform: translateY(-3px);
+    }
+
+    .footer {
+      position: absolute;
+      bottom: 30px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .developer {
+      font-size: 2rem;
+      font-weight: 700;
+      letter-spacing: 3px;
+      animation: neonGlow 2s ease-in-out infinite alternate;
+    }
+
+    .highlight {
+      background: linear-gradient(90deg, #ff00ff, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    @keyframes neonGlow {
+      from {
+        text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #00d4ff, 0 0 20px #00d4ff;
+      }
+      to {
+        text-shadow: 0 0 10px #fff, 0 0 20px #fff, 0 0 30px #ff00ff, 0 0 40px #ff00ff;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .title { font-size: 3rem; }
+      .subtitle { font-size: 1.2rem; }
+      .buttons { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Canvas pour les étoiles -->
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- Contenu principal -->
+  <div class="container">
+    <div class="content">
+      <h1 class="title">ProspectBot</h1>
+      <p class="subtitle">Le prospecteur des web développeurs et designers</p>
+      
+      <div class="buttons">
+        <a href="/signup" class="btn btn-primary">Créer un compte</a>
+        <a href="/login" class="btn btn-secondary">Se connecter</a>
+      </div>
+    </div>
+
+    <!-- Footer animé -->
+    <footer class="footer">
+      <p class="developer">DÉVELOPPÉ PAR <span class="highlight">IMRANE</span></p>
+    </footer>
+  </div>
+
+  <script>
+    // Création des étoiles scintillantes
+    const canvas = document.getElementById('stars-canvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    // Recalculer la taille du canvas quand la fenêtre change
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initStars();
+    });
+
+    class Star {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2;
+        this.speedY = Math.random() * 0.5 + 0.1;
+        this.opacity = Math.random();
+        this.twinkleSpeed = Math.random() * 0.02 + 0.01;
+      }
+
+      update() {
+        this.y += this.speedY;
+        
+        // Réapparaître en haut quand l'étoile sort de l'écran
+        if (this.y > canvas.height) {
+          this.y = 0;
+          this.x = Math.random() * canvas.width;
+        }
+
+        // Effet scintillant
+        this.opacity += this.twinkleSpeed;
+        if (this.opacity > 1 || this.opacity < 0.3) {
+          this.twinkleSpeed = -this.twinkleSpeed;
+        }
+      }
+
+      draw() {
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // Créer 200 étoiles
+    let stars = [];
+    
+    function initStars() {
+      stars = [];
+      for (let i = 0; i < 200; i++) {
+        stars.push(new Star());
+      }
+    }
+
+    initStars();
+
+    // Animation
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      stars.forEach(star => {
+        star.update();
+        star.draw();
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>

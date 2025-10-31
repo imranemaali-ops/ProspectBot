@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ProspectBot - Inscription</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #000;
+      color: #fff;
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+
+    /* Canvas pour les étoiles */
+    #stars-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 40px 20px;
+    }
+
+    .form-container {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 0, 255, 0.3);
+      border-radius: 25px;
+      padding: 50px 40px;
+      width: 100%;
+      max-width: 500px;
+      animation: fadeInUp 0.8s ease-out;
+      box-shadow: 0 8px 32px 0 rgba(255, 0, 255, 0.2);
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .form-title {
+      font-size: 3rem;
+      margin-bottom: 10px;
+      text-align: center;
+      background: linear-gradient(90deg, #ff00ff, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      font-weight: 700;
+    }
+
+    .form-subtitle {
+      text-align: center;
+      color: #aaa;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+
+    .error-message {
+      background: rgba(255, 0, 0, 0.2);
+      border: 1px solid #ff0000;
+      color: #ff6b6b;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      text-align: center;
+      animation: shake 0.5s;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-10px); }
+      75% { transform: translateX(10px); }
+    }
+
+    .form {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .input-group {
+      position: relative;
+    }
+
+    .input-group label {
+      display: block;
+      margin-bottom: 8px;
+      color: #ff00ff;
+      font-weight: 500;
+      font-size: 0.9rem;
+    }
+
+    .form input {
+      width: 100%;
+      padding: 15px 20px;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .form input:focus {
+      border-color: #ff00ff;
+      box-shadow: 0 0 20px rgba(255, 0, 255, 0.4);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .form input::placeholder {
+      color: rgba(255, 255, 255, 0.4);
+    }
+
+    .info-box {
+      background: rgba(0, 212, 255, 0.1);
+      border: 1px solid rgba(0, 212, 255, 0.3);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 0.85rem;
+      color: #00d4ff;
+      margin-top: 5px;
+      margin-bottom: 10px;
+    }
+
+    .info-box a {
+      color: #00d4ff;
+      text-decoration: underline;
+    }
+
+    .btn {
+      padding: 15px 40px;
+      border: none;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #ff00ff, #ff3399);
+      color: #fff;
+      box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+      margin-top: 10px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 0 30px rgba(255, 0, 255, 0.8);
+    }
+
+    .btn-primary:active {
+      transform: translateY(-1px);
+    }
+
+    .form-footer {
+      text-align: center;
+      margin-top: 25px;
+      color: #aaa;
+      font-size: 0.95rem;
+    }
+
+    .form-footer a {
+      color: #ff00ff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+
+    .form-footer a:hover {
+      color: #00d4ff;
+      text-decoration: underline;
+    }
+
+    .back-home {
+      position: absolute;
+      top: 30px;
+      left: 30px;
+      color: #ff00ff;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      z-index: 10;
+    }
+
+    .back-home:hover {
+      color: #00d4ff;
+      transform: translateX(-5px);
+    }
+
+    @media (max-width: 768px) {
+      .form-container {
+        padding: 40px 30px;
+      }
+      
+      .form-title {
+        font-size: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Canvas pour les étoiles -->
+  <canvas id="stars-canvas"></canvas>
+
+  <!-- Lien retour accueil -->
+  <a href="/" class="back-home">← Retour à l'accueil</a>
+
+  <!-- Contenu principal -->
+  <div class="container">
+    <div class="form-container">
+      <h1 class="form-title">Inscription</h1>
+      <p class="form-subtitle">Créez votre compte ProspectBot</p>
+      
+      <!-- Message d'erreur -->
+      {% if error %}
+      <div class="error-message">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST" class="form">
+        <div class="input-group">
+          <label for="name">👤 Nom complet</label>
+          <input type="text" id="name" name="name" placeholder="John Doe" required>
+        </div>
+
+        <div class="input-group">
+          <label for="email">📧 Email</label>
+          <input type="email" id="email" name="email" placeholder="votre.email@example.com" required>
+        </div>
+
+        <div class="input-group">
+          <label for="password">🔒 Mot de passe</label>
+          <input type="password" id="password" name="password" placeholder="••••••••" required>
+        </div>
+
+        <div class="input-group">
+          <label for="openai_key">🤖 Clé API OpenAI</label>
+          <input type="text" id="openai_key" name="openai_key" placeholder="sk-..." required>
+          <div class="info-box">
+            💡 Obtenez votre clé sur <a href="https://platform.openai.com/api-keys" target="_blank">platform.openai.com</a>
+          </div>
+        </div>
+
+        <div class="input-group">
+          <label for="google_key">🗺️ Clé API Google Places</label>
+          <input type="text" id="google_key" name="google_key" placeholder="AIza..." required>
+          <div class="info-box">
+            💡 Obtenez votre clé sur <a href="https://console.cloud.google.com/" target="_blank">console.cloud.google.com</a>
+          </div>
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Créer mon compte</button>
+      </form>
+
+      <p class="form-footer">
+        Déjà un compte ? <a href="/login">Se connecter</a>
+      </p>
+    </div>
+  </div>
+
+  <script>
+    // Création des étoiles scintillantes
+    const canvas = document.getElementById('stars-canvas');
+    const ctx = canvas.getContext('2d');
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', () => {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      initStars();
+    });
+
+    class Star {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2;
+        this.speedY = Math.random() * 0.5 + 0.1;
+        this.opacity = Math.random();
+        this.twinkleSpeed = Math.random() * 0.02 + 0.01;
+      }
+
+      update() {
+        this.y += this.speedY;
+        
+        if (this.y > canvas.height) {
+          this.y = 0;
+          this.x = Math.random() * canvas.width;
+        }
+
+        this.opacity += this.twinkleSpeed;
+        if (this.opacity > 1 || this.opacity < 0.3) {
+          this.twinkleSpeed = -this.twinkleSpeed;
+        }
+      }
+
+      draw() {
+        ctx.fillStyle = `rgba(255, 255, 255, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    let stars = [];
+    
+    function initStars() {
+      stars = [];
+      for (let i = 0; i < 200; i++) {
+        stars.push(new Star());
+      }
+    }
+
+    initStars();
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      
+      stars.forEach(star => {
+        star.update();
+        star.draw();
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    animate();
+  </script>
+</body>
+</html>
